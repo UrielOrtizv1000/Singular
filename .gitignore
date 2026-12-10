@@ -12,3 +12,6 @@ dist/
 .DS_Store
 Thumbs.db
 *.log
+
+# prompts locales (no se versionan)
+SINGULAR/docs/PROMPT_CLAUDE_DESIGN.md
