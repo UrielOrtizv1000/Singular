@@ -1,0 +1,14 @@
+# dependencias y compilados
+node_modules/
+dist/
+# secretos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# editor y sistema
+.vscode/settings.json
+.DS_Store
+Thumbs.db
+*.log
