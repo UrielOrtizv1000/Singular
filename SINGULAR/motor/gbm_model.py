@@ -5,6 +5,22 @@ Origen: aapl_2026-12-09/model_aapl.py. Entradas: <data>/{TICKER}_chart.json (Yah
     import gbm_model as M ; M.DATA = Path('.../data') ; meta, rows, spl = M.chart('AAPL') ; ..."""
 import json, datetime as dt
 from pathlib import Path
+LEDGER_CATEGORIES = ('reported', 'company_guidance', 'consensus', 'own_estimate', 'derived')   # derived = calculo determinista (extension de Singular, ver estandar_v2_3.md)
+LEDGER_FIELDS = ('categoria', 'periodo', 'fuente', 'fecha')
+
+def check_ledger(ledger):
+    """Valida el ledger opcional del JSON: {campo: {categoria, periodo, fuente, fecha[, calculo]}}.
+    -> lista de problemas (vacia = ok). `derived` exige `calculo`; el resto exige `fuente`. Un valor None es valido (se muestra «sin dato»)."""
+    bad = []
+    for k, v in (ledger or {}).items():
+        if not isinstance(v, dict): bad.append(f'{k}: entrada no es dict'); continue
+        c = v.get('categoria')
+        if c not in LEDGER_CATEGORIES: bad.append(f'{k}: categoria invalida {c!r}'); continue
+        for f in LEDGER_FIELDS:
+            if not v.get(f) and not (f == 'fuente' and c == 'derived'): bad.append(f'{k}: falta {f}')
+        if c == 'derived' and not v.get('calculo'): bad.append(f'{k}: derived sin calculo')
+    return bad
+
 DATA = Path('data')   # el reporte debe sobrescribirlo: M.DATA = HERE / 'data'
 
 def chart(t):

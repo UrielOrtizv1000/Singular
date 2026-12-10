@@ -1,6 +1,6 @@
 # Arquitectura de Singular Research
 
-> Estándar de referencia: plantilla de reporte tipo GBM **v2.3** (nueve páginas). El código del motor fue extraído de la v2.2 y todavía lo declara así en sus docstrings (ver [Incoherencias conocidas](#incoherencias-conocidas-estándar-vs-código)).
+> Estándar de referencia: plantilla de reporte tipo GBM **v2.3** (nueve páginas). Código y estándar están alineados en v2.3 (ver [Incoherencias](#8-incoherencias-conocidas-estándar-vs-código), ya resueltas).
 
 ## 1. Visión
 
@@ -77,7 +77,7 @@ model_<tk>.py ──► gbm_model            (separado de la presentación: no i
 Cada reporte nace de `data/<tk>_input.json` (el esquema de ejemplo está en `EJEMPLO` dentro de `build_template.py`: `meta`, `price`, `shares_m`, `po`, `po_eps`, `po_mult`, `segments`, `growth`, `scenarios`, `ratings`, `zones`, `score`…). Reglas:
 
 - Tablas y gráficas se generan **desde** el JSON. Si una cifra aparece en el PDF, está en el JSON.
-- `null` en el JSON se muestra como **sin dato**; nunca se interpola.
+- `null` en el JSON se muestra como **sin dato**: `gbm_lib.n0/n1/usd/bn/pc/e` devuelven «sin dato» ante `None`; nunca se interpola.
 - Las cifras de resultados (8-K/10-K/10-Q) se **transcriben con aserciones** (suma de segmentos = total, trimestres = año, balance cuadra); el modelo no las infiere.
 - Antes de renderizar se comprueba: `PO = UPA × múltiplo`, `potencial = PO/precio − 1`, capitalización = acciones × precio, mezcla de segmentos = 100 %, FCF yield = FCF/capitalización, retornos y ponderación de escenarios (`expected` exige probabilidades que suman 100). Las discrepancias se reportan, no se ocultan.
 
@@ -93,7 +93,7 @@ Cada campo del JSON debería declarar: valor y unidad, periodo, **categoría**, 
 | `own_estimate` | Estimación o juicio propio | Escenarios, UPA base, probabilidades, zonas |
 | `derived` | Cálculo determinista sobre otros campos | FCF yield, retornos, P/U, SMA/RSI |
 
-> Nota: el estándar v2.3 define cuatro categorías (`reported`, `company_guidance`, `consensus`, `own_estimate`). `derived` es la quinta que adopta Singular; ver incoherencias. El código actual **no impone** el ledger: es convención que cada `model_<tk>.py` debe seguir.
+> `derived` es la quinta categoría y ya consta en `estandar_v2_3.md`. `gbm_model.check_ledger(ledger)` valida un ledger opcional (`{campo: {categoria, periodo, fuente, fecha[, calculo]}}`); no es obligatorio para ensamblar el reporte.
 
 ## 5. Matriz de 73 bloques y verificación automática
 
@@ -147,10 +147,14 @@ Regla: **un bloque que no aplica no se borra**; se deja el título y `G.na(titul
 
 ## 8. Incoherencias conocidas (estándar vs. código)
 
-1. **Versión:** estándar v2.3; el código (`gbm_blocks`, `gbm_lib`, `gbm_model`, `collect_template`) dice v2.2 en docstrings y en el mensaje de `ValueError`.
-2. **«47 bloques»:** el docstring de `build_template.py` dice «47 bloques obligatorios»; la matriz real tiene 73.
-3. **Marca:** el código imprime «Vboveda Research» (cabecera, banda de marca, declaración); el proyecto se llama Singular Research. El texto obligatorio del estándar menciona «Vboveda Research (o la que el usuario indique)».
-4. **Ledger:** el estándar define 4 categorías; Singular añade `derived`. Ningún módulo valida el ledger.
-5. **Pie de página:** `gbm_lib.page` imprime una versión abreviada de la declaración; el texto completo obligatorio se exige solo en la página 9 (`verify_document`).
-6. **Título de la página 8:** el estándar la llama «Decisión personal» en el orden de páginas y «Análisis personal y decisión» en la v2.3; el código usa esta última.
-7. **Sin dato:** el estándar exige mostrar `null` como «sin dato»; el código solo lo aplica en `conviction_score` (0 puntos) y en `G.na`; no hay formateo global de `None`.
+Resueltas el 2026-12-10:
+
+1. **Versión:** docstrings y mensajes del código dicen v2.3 (v2.2 solo se cita como origen de la matriz).
+2. **«47 bloques»:** corregido a 73 en `README.md` y `build_template.py`.
+3. **Marca:** `gbm_lib.BRAND = 'Singular Research'`, configurable con `meta['brand']`; cabecera, banda de marca, declaración final y galería la usan vía `G.brand()`. El estándar lo documenta.
+4. **Ledger:** `derived` figura en el estándar y `gbm_model.check_ledger` valida el ledger opcional.
+5. **Pie de página:** se mantiene abreviado a propósito (una línea); el texto completo se exige en la página 9. Documentado en `gbm_lib.page`.
+6. **Título de la página 8:** el estándar usa «Análisis personal y decisión» en todo el documento.
+7. **Sin dato:** los formateadores de `gbm_lib` muestran «sin dato» ante `None`.
+
+Pendiente conocido: `ejemplos/` conserva rutas de la bóveda y la marca «Vboveda Research» de su época; son históricos y no se modifican.

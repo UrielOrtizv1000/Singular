@@ -16,7 +16,7 @@
 
 - Comando: `TICKER gbm` = reporte completo en PDF de **nueve páginas carta vertical**, HTML autocontenido y archivo JSON de datos. `TICKER gbm datos` = JSON y tablas, sin PDF.
 - Mantén evidencia fechada, fuentes y cálculos; los datos declarados, guía, consenso y estimación propia deben distinguirse en el archivo de datos.
-- Marca propia: **Vboveda Research** (o la que el usuario indique). Texto obligatorio: **«Elaborado con IA personal. Formato inspirado en GBM Research; no es un reporte de GBM.»** No uses logo GBM, autores/contactos, texto legal de GBM, ni afirmes que GBM elaboró el reporte.
+- Marca propia: **Singular Research** por defecto en este repositorio (configurable con `meta['brand']`; en la bóveda original, «Vboveda Research»). Texto obligatorio: **«Elaborado con IA personal. Formato inspirado en GBM Research; no es un reporte de GBM.»** No uses logo GBM, autores/contactos, texto legal de GBM, ni afirmes que GBM elaboró el reporte.
 - Las fechas visibles pueden usar `Mes DD, YYYY`; datos y frontmatter mantienen ISO `AAAA-MM-DD`. Montos USD con `US$`, miles con coma, decimales con punto, porcentajes con un decimal y múltiplos con `x`. Años en orden cronológico; `e` identifica estimaciones.
 - En español usa escala larga (`1 billón = 10^12`). No uses lenguaje o cifras del ejemplo Micron en informes de otras emisoras.
 
@@ -42,7 +42,7 @@ Base observada: cinco páginas de 612 × 792 pt (carta), márgenes laterales ~28
 | Campo azul pálido de tabla | `#ECEEF8` |
 | Fuente de trabajo | IBM Plex Sans variable, métrica similar a la sans del original; el archivo incrustado se observó como familia GBMSans (Regular/Medium/Bold) y no se reutiliza |
 | Titular de portada | sans ligera ~27–30 pt; cuerpo original ~7–8 pt, tablas compactas ~5.5–7 pt. En páginas nuevas, no reducir hasta perder legibilidad |
-| Header/footer | fecha a la izquierda; píldora `Vboveda Research | Global Equities`; marca propia a la derecha; `| n` al pie |
+| Header/footer | fecha a la izquierda; píldora `<marca> | Global Equities`; marca propia a la derecha; `| n` al pie |
 | Página 1 | dos columnas; panel gris claro redondeado en columna derecha; dona/mezcla de segmentos y geografías en izquierda |
 | Página 2 | ventajas arriba en dos columnas; barreras de entrada y FCF a todo el ancho; dos gráficas FCF abajo |
 | Página 3 | explicación de valuación; serie histórica de múltiplos; tabla de comparables; matriz de UPA × múltiplo con caso base resaltado |
@@ -74,13 +74,13 @@ Resumen de modelo/segmentos, clasificación Lynch, círculo de competencia y fos
 ### 7. Macro, riesgos y escenarios
 Vientos de cola/contra, riesgos regulatorios y macro, catalizadores fechados y con signo; mapa de cinco riesgos probabilidad × impacto; caso alcista/bajista con supuestos y probabilidad conjunta cuando se pueda defender; escenarios bajista/base/alcista, precio/retorno/probabilidad y retorno esperado ponderado.
 
-### 8. Decisión personal
+### 8. Análisis personal y decisión
 Filtro inicial; Conviction Score desglosado (calidad 80 + descuento 20); técnico (precio y SMA50/200, RSI); tesis Vboveda vs. evidencia; pesos de cartera antes/después y regla de máximo siete; chequeo de sesgos; zonas ideal, máximo, invalidación, tramos, recorte y recompra; métrica a vigilar próximo trimestre; confianza y qué cambiaría la opinión. Sin captura/posición actual, indicar sin dato; no crear pesos ficticios.
 
 ### 9. Metodología, fuentes y declaraciones
 Pasos efectivamente aplicados, Conviction Score y fórmula, método de valoración/zonas, fuente y fecha de cada filing y dato de mercado, divergencias, estimaciones/consenso, campos sin dato, corte y limitaciones. Declaración obligatoria: **«Uso personal y educativo. No es asesoramiento financiero, fiscal ni legal; no garantiza resultados; la decisión es mía.»** Añadir la leyenda de autoría IA/marca de Vboveda de arriba.
 
-## Matriz de bloques obligatorios (v2.2)
+## Matriz de bloques obligatorios (v2.2, vigente en v2.3)
 
 **Regla:** todo reporte lleva **todos** los bloques de esta matriz, en su página. Lo que cambia por empresa es el *contenido* del bloque, no su existencia. Si un bloque no aplica, se deja el título y una línea `n/a: motivo` (nunca se omite en silencio). Cada reporte registra en su nota de control la matriz con ✓ / n/a por bloque.
 
@@ -130,7 +130,7 @@ Comparativa con pares, historial de caídas (drawdown), insiders extendido, prop
 
 ## Datos, cálculos y gráficos
 
-Cada reporte nace de un JSON que alimenta tablas y gráficas; nunca introducir cifras manualmente en HTML/SVG final. El ledger debe identificar por campo: valor/unidad, periodo, categoría (`reported`, `company_guidance`, `consensus`, `own_estimate`), fuente, fecha de fuente/corte, cálculo y supuestos. `null` se presenta como **sin dato** en tablas/gráficas, nunca se interpola silenciosamente.
+Cada reporte nace de un JSON que alimenta tablas y gráficas; nunca introducir cifras manualmente en HTML/SVG final. El ledger debe identificar por campo: valor/unidad, periodo, categoría (`reported`, `company_guidance`, `consensus`, `own_estimate` y, en Singular, `derived` = cálculo determinista sobre otros campos; `gbm_model.check_ledger` valida un ledger opcional), fuente, fecha de fuente/corte, cálculo y supuestos. `null` se presenta como **sin dato** en tablas/gráficas, nunca se interpola silenciosamente.
 
 Antes de renderizar, comprobar automáticamente: `PO = UPA × múltiplo`; `potencial = PO/precio − 1`; capitalización = acciones × precio; suma de segmentos/geografías; márgenes, variaciones, FCF yield = FCF/capitalización, retornos y ponderación de escenarios. Reportar discrepancias, no ocultarlas. Gráficas llevan título, unidad, fuente/fecha. Si falta serie, sustituir por tabla y notificarlo. Solo gráficas definidas en esta especificación; no agregar ornamentales.
 
@@ -144,7 +144,7 @@ Antes de renderizar, comprobar automáticamente: `PO = UPA × múltiplo`; `poten
 ## Control de calidad de entrega
 
 - [ ] 9 páginas exactas, en orden y carta vertical.
-- [ ] **Matriz de bloques (v2.2) completa**: cada bloque obligatorio presente o `n/a: motivo`, registrada en la nota de control.
+- [ ] **Matriz de bloques (v2.2/v2.3) completa**: cada bloque obligatorio presente o `n/a: motivo`, registrada en la nota de control.
 - [ ] Construido desde el esqueleto vigente, no desde otro reporte con estructura distinta; gráficas de página completa a todo el ancho; páginas con ≥ ~85% de uso.
 - [ ] Revisar las nueve páginas visualmente; páginas 1–5 junto a su referencia equivalente. No asumir que una imagen pequeña o el conteo de páginas prueba fidelidad.
 - [ ] Todas las cifras tienen fuente/fecha o están explícitamente marcadas `e`, consenso o sin dato.

@@ -1,6 +1,6 @@
 # Singular — motor de reportes tipo "TICKER gbm"
 
-Motor en Python (solo libreria estandar) que genera reportes de inversion de 9 paginas (47 bloques obligatorios): Python -> HTML/SVG -> Chrome headless -> PDF carta (612x792 pt). Incluye un reporte **EJEMPLO** con datos ficticios.
+Motor en Python (solo libreria estandar) que genera reportes de inversion de 9 paginas (73 bloques obligatorios): Python -> HTML/SVG -> Chrome headless -> PDF carta (612x792 pt). Incluye un reporte **EJEMPLO** con datos ficticios.
 
 > Uso personal y educativo. **No es asesoramiento financiero**, fiscal ni legal. El formato esta inspirado en reportes de analisis tipo GBM Research; **no es un reporte de GBM** ni esta afiliado a GBM.
 

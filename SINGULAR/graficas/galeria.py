@@ -92,7 +92,7 @@ COMPONENTS = [
  ('kpis', 'div.kpis  -  franja de KPIs de portada', '<div class="kpis"><span><b>PO 12m:</b> US$110</span><span><b>Potencial:</b> +10.0%</span><span><b>Capitalizacion:</b> US$100.0 mil M</span><span><b>Precio:</b> US$100.00</span></div>'),
  ('callout', 'div.callout  -  caja con borde izquierdo teal', '<div class="callout"><b>PO 12 meses (base propio): US$110.</b> UPA 5.50 x 20x. EJEMPLO.</div>'),
  ('verdict', 'div.verdict  -  veredicto / decision (fondo teal)', '<div class="verdict"><b>Decision: ESPERAR (EJEMPLO).</b> Ningun movimiento ejecutado.</div>'),
- ('contact', 'div.contact  -  banda de marca/contacto (3 columnas)', '<div class="contact"><div><b>Vboveda Research</b><br>Elaborado con IA personal</div><div><b>Alcance</b><br>EJEMPLO</div><div><b>Fecha de corte</b><br>2026-12-09</div></div>'),
+ ('contact', 'div.contact  -  banda de marca/contacto (3 columnas)', '<div class="contact"><div><b>Singular Research</b><br>Elaborado con IA personal</div><div><b>Alcance</b><br>EJEMPLO</div><div><b>Fecha de corte</b><br>2026-12-09</div></div>'),
  ('panel', 'div.panel  -  panel gris redondeado con h2 y lista', '<div class="panel"><h2 class="teal">Tesis de inversion</h2><ol><li>EJEMPLO tesis 1</li><li>EJEMPLO tesis 2</li><li>EJEMPLO tesis 3</li></ol></div>'),
 ]
 EXTRA_CSS = "tr.hlrow td{background:#D5EFEB!important;font-weight:700}"   # solo para la galeria; NO existe en motor

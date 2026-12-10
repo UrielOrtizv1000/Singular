@@ -69,7 +69,7 @@ def p5(D):
     return {'consenso_texto': '<h2>Consenso del mercado</h2><p>TODO: n analistas, fuente y fecha, objetivo promedio/mediana/rango.</p>', 'recomendaciones': HALF(ratings_svg(D['ratings'])),
             'grafica_precio_ancho': '<div class="chartbox"><b>Precio y objetivos (US$) — 12 meses</b>' + price_chart(dates, px, lines=[('Consenso', P * 1.1, G.TEAL), ('Mi PO', D['po'], G.CORAL)], w=540, h=150, ymin=80, ymax=140) + '<small>Ancho completo (540 × 150 mínimo, v2.3); marcar eventos con marks=[(fecha, etiqueta, color)].</small></div>',
             'revisiones': na('Últimas revisiones de analistas', 'TODO'), 'consenso_vs_propio': na('Consenso frente a mi estimación', 'TODO'), 'reaccion_eventos': na('Reacción del precio por evento', 'TODO'),
-            'banda_marca': '<div class="contact"><div><b>Vboveda Research</b><br>Elaborado con IA personal<br>Formato inspirado en GBM Research</div><div><b>Alcance</b><br>TODO</div><div><b>Fecha de corte</b><br>TODO</div></div>',
+            'banda_marca': '<div class="contact"><div><b>' + G.brand() + '</b><br>Elaborado con IA personal<br>Formato inspirado en GBM Research</div><div><b>Alcance</b><br>TODO</div><div><b>Fecha de corte</b><br>TODO</div></div>',
             'declaraciones': '<h2>Declaraciones y límites</h2><p>TODO: fuentes, límites, “no es un reporte de GBM”.</p>'}
 
 def p6(D):
@@ -94,7 +94,7 @@ def p8(D):
 
 def p9(D):
     return {'metodologia': na('Metodología aplicada', 'TODO'), 'fuentes': na('Fuentes y fecha de corte', 'TODO: tabla fuente/fecha/uso/accesión'), 'divergencias': na('Divergencias y limitaciones', 'TODO'),
-            'declaraciones_finales': '<div class="callout"><b>Vboveda Research</b> — Elaborado con IA personal. Formato inspirado en GBM Research; no es un reporte de GBM.<br>Uso personal y educativo. No es asesoramiento financiero, fiscal ni legal; no garantiza resultados; la decisión es mía. <b>No soy asesor financiero; la decisión es tuya.</b></div>'}
+            'declaraciones_finales': '<div class="callout"><b>' + G.brand() + '</b> — Elaborado con IA personal. Formato inspirado en GBM Research; no es un reporte de GBM.<br>Uso personal y educativo. No es asesoramiento financiero, fiscal ni legal; no garantiza resultados; la decisión es mía. <b>No soy asesor financiero; la decisión es tuya.</b></div>'}
 
 def main(out_html=Path('render/EJEMPLO_gbm.html')):
     G.init(meta=D['meta'], tech={'as_of': D['meta']['cutoff'], 'rsi14': 50}, items=D['scenarios'], price=D['price'])

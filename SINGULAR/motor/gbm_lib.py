@@ -8,6 +8,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 FONT = base64.b64encode((HERE.parent / 'data' / 'plex-400.woff2').read_bytes()).decode()
 TEAL, BLUE, TURQ, CORAL, RED, NAVY, SAGE, LAV, GREY, PALE = '#006A7C', '#3E5DA8', '#2AB09E', '#E07C44', '#A43A43', '#1A2740', '#6F927D', '#B5B9DF', '#E3E3E3', '#F4F6F8'
+BRAND = 'Singular Research'   # marca por defecto; se puede cambiar con meta['brand'] en init()
+SIN_DATO = 'sin dato'
 META = {'report_display': 'Mes DD, AAAA'}; TECH = {'as_of': '', 'rsi14': 0}; items = []; P = 0.0; ticker_label = 'EMPRESA'
 
 def init(meta, tech=None, items=None, price=None):
@@ -17,12 +19,14 @@ def init(meta, tech=None, items=None, price=None):
     if items is not None: g['items'] = items
     if price is not None: g['P'] = price
 
-def e(x): return html.escape(str(x))
-def n0(v): return f'{v:,.0f}'
-def n1(v): return f'{v:,.1f}'
-def usd(v, d=0): return 'US$' + v if isinstance(v, str) else f'US${v:,.{d}f}'
-def bn(v_m, d=1): return f'{v_m/1000:,.{d}f}'
-def pc(v, d=1, sign=False): return f'{v:+.{d}f}%' if sign else f'{v:.{d}f}%'
+def brand(): return META.get('brand') or BRAND
+def e(x): return SIN_DATO if x is None else html.escape(str(x))
+# Formateadores: None (null en el JSON) se muestra como «sin dato»; nunca se interpola ni se rellena con 0.
+def n0(v): return SIN_DATO if v is None else f'{v:,.0f}'
+def n1(v): return SIN_DATO if v is None else f'{v:,.1f}'
+def usd(v, d=0): return SIN_DATO if v is None else ('US$' + v if isinstance(v, str) else f'US${v:,.{d}f}')
+def bn(v_m, d=1): return SIN_DATO if v_m is None else f'{v_m/1000:,.{d}f}'
+def pc(v, d=1, sign=False): return SIN_DATO if v is None else (f'{v:+.{d}f}%' if sign else f'{v:.{d}f}%')
 def ul(items, cls=''): return f'<ul class="{cls}">' + ''.join(f'<li>{x}</li>' for x in items) + '</ul>'
 def tbl(head, rows, cls='', hl_row=None):
     th = ''.join(f'<th>{h}</th>' for h in head)
@@ -162,15 +166,16 @@ def spark_bars(vals, labels, color=BLUE, w=270, h=100, dec=1, div=1000, unit='')
 
 # ------------------------------------------------------------------ plantilla de pagina
 def page(n, title, body, subtitle='', section=''):
+    """El pie lleva una version abreviada de la declaracion (cabe en una linea); el texto completo obligatorio va en la pagina 9 y lo exige gbm_blocks.verify_document."""
     sub = f'<div class="subtitle">{subtitle}</div>' if subtitle else '<div class="subtitle"></div>'
-    return (f'<section class="page p{n}"><header><div><span class="date">{META["report_display"]}</span><span class="pill">Vboveda Research | Global Equities</span>'
-            f'<span class="sect">{section}</span></div><div class="brandbox"><b class="brand">Vboveda<br>Research</b></div></header>'
+    return (f'<section class="page p{n}"><header><div><span class="date">{META["report_display"]}</span><span class="pill">{brand()} | Global Equities</span>'
+            f'<span class="sect">{section}</span></div><div class="brandbox"><b class="brand">{brand().replace(" ", "<br>", 1)}</b></div></header>'
             f'<h1>{title}</h1>{sub}<div class="content">{body}</div>'
             f'<footer><span>Elaborado con IA personal. Formato inspirado en GBM Research; no es un reporte de GBM. Uso personal y educativo; no es asesoramiento financiero.</span><b>| {n}</b></footer></section>')
 
 
 
-# ------------------------------------------------------------------ bloques añadidos en v2.2 (origen: AAPL 2026-12-09, MELI 2026-12-09)
+# ------------------------------------------------------------------ bloques añadidos en v2.2 (vigentes en v2.3) (origen: AAPL 2026-12-09, MELI 2026-12-09)
 def rev_oi_chart(cats, rev, oi, om, w=270, h=150):
     """Barras de ventas y utilidad operativa (US$ m) con recuadro de margen operativo."""
     s = f'<svg viewBox="0 0 {w} {h}" class="svg">'; top, bot, left, right = 22, h - 22, 8, w - 8; ymax = max(rev) * 1.1; n = len(cats); step = (right - left) / n; bw = step * .34
@@ -202,7 +207,7 @@ def ratings_svg(r, w=250, h=96):
     return s + '</svg>'
 
 def na(titulo, motivo):
-    """Bloque que no aplica: conserva el titulo y registra el motivo (regla v2.2: nunca se omite en silencio)."""
+    """Bloque que no aplica: conserva el titulo y registra el motivo (regla v2.2/v2.3: nunca se omite en silencio)."""
     return f'<h2>{titulo}</h2><p class="note">n/a: {motivo}</p>'
 
 def make_css():
