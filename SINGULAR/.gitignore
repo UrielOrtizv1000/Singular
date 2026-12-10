@@ -1,0 +1,20 @@
+# salidas generadas
+render/
+reportes/*/render/
+__pycache__/
+*.pyc
+.venv*/
+scripts/.venv-test/
+# datos descargados (derivados de terceros; no se redistribuyen)
+data/*_chart.json
+data/*_facts.json
+data/*_submissions.json
+data/sa_forecast.html
+reportes/*/data/*
+# PDFs: solo los EJEMPLO
+*.pdf
+!ejemplos/**/*.pdf
+# secretos y logs
+.env
+.env.*
+*.log

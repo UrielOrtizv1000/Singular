@@ -1,0 +1,2 @@
+# Solo para scripts/verificar_pdf.py (chequeo de desborde). El motor usa unicamente la libreria estandar.
+pdfplumber>=0.11
