@@ -1,0 +1,20 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "createdAt": "2026-12-11T00:44:23.197Z",
+        "reason": "Singular.dc.html, the design the user supplied, specifies Geist; porting it faithfully"
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist mono",
+        "createdAt": "2026-12-11T00:44:23.326Z",
+        "reason": "Singular.dc.html, the design the user supplied, specifies Geist Mono; porting it faithfully"
+      }
+    ]
+  }
+}

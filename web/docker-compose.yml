@@ -1,0 +1,13 @@
+services:
+  singular:
+    build: .
+    image: singular-web:latest
+    restart: unless-stopped
+    ports:
+      - "${SINGULAR_PORT:-8790}:8080"
+    environment:
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-}
+    volumes:
+      - singular-data:/data
+volumes:
+  singular-data:

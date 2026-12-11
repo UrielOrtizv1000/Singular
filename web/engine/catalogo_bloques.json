@@ -1,0 +1,412 @@
+[
+ {
+  "n": 1,
+  "bloques": [
+   [
+    "kpis",
+    "Indicadores clave",
+    "kpis"
+   ],
+   [
+    "titular",
+    "Titular",
+    null
+   ],
+   [
+    "quien_es",
+    "¿Quién es?",
+    null
+   ],
+   [
+    "resultados",
+    "Resultados",
+    null
+   ],
+   [
+    "dona_mezcla",
+    "Mezcla de ventas",
+    "dona"
+   ],
+   [
+    "barras_crecimiento",
+    "Crecimiento de ventas",
+    "ventas_anuales"
+   ],
+   [
+    "tesis",
+    "Tesis de inversión",
+    null
+   ],
+   [
+    "valuacion",
+    "Valuación",
+    null
+   ],
+   [
+    "riesgos",
+    "Riesgos",
+    null
+   ],
+   [
+    "accion_sugerida",
+    "Acción sugerida",
+    "accion"
+   ],
+   [
+    "salida",
+    "Qué rompería la tesis",
+    null
+   ],
+   [
+    "cronologia",
+    "Cronología",
+    "tabla"
+   ]
+  ]
+ },
+ {
+  "n": 2,
+  "bloques": [
+   [
+    "ventajas",
+    "Ventajas competitivas",
+    null
+   ],
+   [
+    "barreras",
+    "Barreras de entrada",
+    null
+   ],
+   [
+    "donde_crece",
+    "Dónde crece",
+    "crec_segmento"
+   ],
+   [
+    "flujo_libre_grafica",
+    "Ventas y flujo libre",
+    "ventas_fcf"
+   ],
+   [
+    "fcf_acumulado",
+    "FCF acumulado",
+    "fcf_acum"
+   ],
+   [
+    "calidad_utilidades",
+    "Calidad de utilidades",
+    null
+   ],
+   [
+    "compromisos_fuera_balance",
+    "Compromisos fuera de balance",
+    "tabla"
+   ]
+  ]
+ },
+ {
+  "n": 3,
+  "bloques": [
+   [
+    "callout_po",
+    "Precio objetivo",
+    "formula_po"
+   ],
+   [
+    "que_descuenta",
+    "¿Qué descuenta el mercado?",
+    null
+   ],
+   [
+    "pu_historico",
+    "P/U histórico",
+    "pe_lineas"
+   ],
+   [
+    "comparables",
+    "Comparables",
+    "tabla"
+   ],
+   [
+    "segundo_metodo",
+    "Segundo método",
+    null
+   ],
+   [
+    "sensibilidad",
+    "Sensibilidad UPA × múltiplo",
+    "sensibilidad"
+   ],
+   [
+    "valuacion_inversa",
+    "Valuación inversa",
+    "val_inversa"
+   ],
+   [
+    "retorno_por_precio",
+    "Retorno por precio de entrada",
+    "retorno_precio"
+   ]
+  ]
+ },
+ {
+  "n": 4,
+  "bloques": [
+   [
+    "ficha_accion",
+    "Ficha de la acción",
+    "ficha"
+   ],
+   [
+    "retornos",
+    "Retornos",
+    "tabla"
+   ],
+   [
+    "multiplos",
+    "Múltiplos",
+    "tabla"
+   ],
+   [
+    "balance",
+    "Balance",
+    "tabla"
+   ],
+   [
+    "estimados",
+    "Estimados financieros",
+    "tabla"
+   ],
+   [
+    "puente_flujo",
+    "Puente de flujo",
+    "tabla"
+   ],
+   [
+    "accionistas",
+    "Principales accionistas",
+    "tabla"
+   ],
+   [
+    "insiders",
+    "Insiders",
+    "tabla"
+   ],
+   [
+    "recompras_deuda",
+    "Recompras y deuda",
+    "tabla"
+   ]
+  ]
+ },
+ {
+  "n": 5,
+  "bloques": [
+   [
+    "consenso_texto",
+    "Consenso del mercado",
+    "consenso"
+   ],
+   [
+    "recomendaciones",
+    "Recomendaciones",
+    "recomendaciones"
+   ],
+   [
+    "grafica_precio_ancho",
+    "Precio, consenso y PO — 12 meses",
+    "precio_ancho"
+   ],
+   [
+    "revisiones",
+    "Revisiones",
+    "tabla"
+   ],
+   [
+    "consenso_vs_propio",
+    "Consenso frente a estimación propia",
+    "tabla"
+   ],
+   [
+    "reaccion_eventos",
+    "Reacción del precio a eventos",
+    "tabla"
+   ],
+   [
+    "banda_marca",
+    "Banda de marca",
+    null
+   ],
+   [
+    "declaraciones",
+    "Declaraciones y límites",
+    null
+   ]
+  ]
+ },
+ {
+  "n": 6,
+  "bloques": [
+   [
+    "resumen_negocio",
+    "Resumen del negocio",
+    null
+   ],
+   [
+    "salud_financiera",
+    "Salud financiera",
+    "bandera"
+   ],
+   [
+    "trimestres",
+    "Últimos cuatro trimestres",
+    "tabla"
+   ],
+   [
+    "ultimo_trimestre",
+    "Último trimestre, línea por línea",
+    "tabla"
+   ],
+   [
+    "deuda_balance",
+    "Deuda y calidad del balance",
+    null
+   ],
+   [
+    "graficas_trimestrales",
+    "Ingresos trimestrales",
+    "trimestrales"
+   ]
+  ]
+ },
+ {
+  "n": 7,
+  "bloques": [
+   [
+    "vientos",
+    "Vientos a favor y en contra",
+    null
+   ],
+   [
+    "catalizadores",
+    "Catalizadores 3–12 meses",
+    "tabla"
+   ],
+   [
+    "mapa_riesgos",
+    "Mapa de riesgos",
+    "riesgos_tabla"
+   ],
+   [
+    "matriz_pxi",
+    "Matriz probabilidad × impacto",
+    "matriz"
+   ],
+   [
+    "alcista_bajista",
+    "Caso alcista vs. bajista",
+    null
+   ],
+   [
+    "premortem",
+    "Pre-mortem",
+    null
+   ],
+   [
+    "escenarios_tabla",
+    "Escenarios a 12 meses",
+    "escenarios_tabla"
+   ],
+   [
+    "escenarios_grafica",
+    "Precio y probabilidad por escenario",
+    "escenarios"
+   ]
+  ]
+ },
+ {
+  "n": 8,
+  "bloques": [
+   [
+    "historia_vboveda",
+    "Historia con la acción",
+    null
+   ],
+   [
+    "filtro",
+    "Filtro inicial",
+    "tabla"
+   ],
+   [
+    "conviction_score",
+    "Conviction Score",
+    "score"
+   ],
+   [
+    "tecnico",
+    "Técnico",
+    "tecnico"
+   ],
+   [
+    "encaje_cartera",
+    "Encaje en la cartera",
+    null
+   ],
+   [
+    "mapa_entrada",
+    "Mapa de entrada",
+    "mapa_entrada"
+   ],
+   [
+    "grafica_zonas",
+    "Zonas de entrada frente a escenarios",
+    "zonas"
+   ],
+   [
+    "posicion_maxima",
+    "Posición máxima",
+    "posicion"
+   ],
+   [
+    "salida_total_parcial",
+    "Salida total y parcial",
+    null
+   ],
+   [
+    "sesgos",
+    "Sesgos y confianza",
+    null
+   ],
+   [
+    "decision",
+    "Decisión",
+    "decision"
+   ]
+  ]
+ },
+ {
+  "n": 9,
+  "bloques": [
+   [
+    "metodologia",
+    "Metodología aplicada",
+    null
+   ],
+   [
+    "fuentes",
+    "Fuentes y fecha de corte",
+    "tabla"
+   ],
+   [
+    "divergencias",
+    "Divergencias y limitaciones",
+    null
+   ],
+   [
+    "declaraciones_finales",
+    "Declaraciones finales",
+    "legal"
+   ]
+  ]
+ }
+]

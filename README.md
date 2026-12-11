@@ -12,6 +12,7 @@ El repositorio reúne dos piezas con estados de madurez distintos. Esta tabla se
 |---|---|---|
 | [`SINGULAR/`](SINGULAR/) | **Singular Research**: motor en Python (solo librería estándar) que convierte fuentes primarias (SEC/EDGAR, Yahoo Finance, consenso) en un reporte de 9 páginas: HTML/SVG → Chrome headless → PDF carta. Matriz de 73 bloques obligatorios verificada por código. | Funcional. Genera el reporte `EJEMPLO` con datos ficticios y tres reportes reales de referencia. |
 | [`frontend/`](frontend/) | Prototipo visual del espacio de trabajo: lista de seguimiento, expediente por empresa (valuación, salud, situaciones análogas, tesis). React + TypeScript + Vite. | Solo visual. **Datos 100 % ficticios**, sin cálculos, backend, persistencia ni peticiones externas. |
+| [`web/`](web/) | **Singular Web**: visor y API desplegable (Docker). Frontend React con el diseño Singular, backend Node sin dependencias (SQLite) y exportador que convierte las salidas del motor en `report.json`. Incluye NVDA, GOOG, UBER, NFLX, MELI y AAPL. | Funcional. Ver [`web/README.md`](web/README.md). Los reportes contienen datos de portafolio personal: mantener el repo privado. |
 | [`PRODUCT.md`](PRODUCT.md) | Propósito, usuarios, principios y límites del producto. | Especificación; sus capacidades son objetivos, no funciones implementadas. |
 
 Objetivo de integración (aún no hecho): que el frontend consuma los JSON que produce el motor, mediante el backend FastAPI planeado.

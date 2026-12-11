@@ -1,0 +1,12 @@
+{
+  "name": "singular-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "API de reportes de Singular (Node, sin dependencias, SQLite integrado)",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test test/api.test.mjs"
+  }
+}
