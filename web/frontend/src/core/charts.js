@@ -112,7 +112,7 @@ function leyenda(items, x, y) {
 
 /** Dona de mezcla. @param {{etiqueta:string, valor:number|null}[]} items @param {string} periodo */
 export function dona(items, periodo) {
-  const W = 480, H = 190, cx = 92, cy = 95, R0 = 78, r0 = 54;
+  const W = 480, H = 206, cx = 92, cy = 95, R0 = 78, r0 = 54;
   const validos = items.filter((i) => esNum(i.valor) && /** @type {number} */ (i.valor) > 0);
   const total = validos.reduce((a, i) => a + /** @type {number} */ (i.valor), 0);
   const els = [];
@@ -124,7 +124,8 @@ export function dona(items, periodo) {
     a = a1;
   });
   els.push(T(cx, cy + 3, total ? usdMM(total, 1).replace(' mil M', '') : 'sin dato', { a: 'middle', sz: 19, w: 600 }));
-  els.push(T(cx, cy + 19, `US$ mil M · ${periodo}`, { a: 'middle', sz: 9.5, f: 'muted' }));
+  els.push(T(cx, cy + 19, 'US$ mil M', { a: 'middle', sz: 11, f: 'muted' }));
+  els.push(T(cx, cy + R0 + 18, periodo, { a: 'middle', sz: 11, f: 'muted' }));
   items.forEach((it, k) => {
     const y = 34 + k * 40;
     const idx = validos.indexOf(it);

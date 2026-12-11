@@ -4,7 +4,7 @@ Sitio de reportes de acciones (diseño *Singular*) con **backend propio** y dato
 
 ```
 singular-web/
-  frontend/   React + Vite + TypeScript (diseño Singular, Geist empaquetada, sin peticiones externas)
+  frontend/   React + Vite + TypeScript (diseño Singular, Inter empaquetada, sin peticiones externas)
   backend/    Node 24 sin dependencias: API + SQLite integrado (node:sqlite) + sirve el frontend
   engine/     export_reports.py: convierte las salidas del motor de la bóveda a report.json
   reports/    <TICKER>_<AAAA-MM-DD>/report.json  (semillas: NVDA v2/v3, GOOG, UBER, NFLX, MELI, AAPL)

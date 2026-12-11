@@ -6,7 +6,6 @@ import { Header } from './Shell';
 
 const EASE = 'cubic-bezier(.2,.7,.2,1)';
 const NAV_TIT = ['', 'Portada y tesis', 'Ventajas y FCF', 'Valuación', 'Financiera', 'Consenso', 'Negocio', 'Riesgos', 'Decisión', 'Metodología'];
-const TC = ['#2f66e0', '#8b45e0', '#1f9d55', '#e0508f', '#ef8536', '#14917f'];
 
 const Og = ({ o }: { o?: string }) => { const i = infoOrigen(o); return <span>{i.glifo} {i.etiqueta}</span>; };
 const Segs = ({ segs }: { segs: { t: string; b?: boolean; i?: boolean }[] }) => (
@@ -74,7 +73,7 @@ function Pieza({ p, b }: { p: any; b: any }) {
     }
     case 'bandera':
       return (
-        <p style={{ display: 'inline-flex', gap: 8, alignItems: 'center', fontFamily: "'Geist Mono',monospace", fontSize: 12, letterSpacing: '.04em', textTransform: 'uppercase', border: '1px solid currentColor', padding: '6px 12px', margin: '0 0 12px', color: p.valor === 'mejorando' ? 'var(--pos)' : p.valor === 'deteriorando' ? 'var(--neg)' : 'var(--ink)' }}>
+        <p style={{ display: 'inline-flex', gap: 8, alignItems: 'center', fontSize: 12, letterSpacing: '.04em', textTransform: 'uppercase', border: '1px solid currentColor', padding: '6px 12px', margin: '0 0 12px', color: p.valor === 'mejorando' ? 'var(--pos)' : p.valor === 'deteriorando' ? 'var(--neg)' : 'var(--ink)' }}>
           <span aria-hidden="true">{p.glifo}</span> Bandera: {p.etiqueta ?? p.valor}
         </p>
       );
@@ -154,7 +153,7 @@ function Verificacion({ e }: { e: EntradaReporte }) {
   return (
     <section id="verificacion" style={{ paddingTop: 72, scrollMarginTop: 84 }}>
       <header style={{ margin: '0 0 18px', padding: '20px 28px', background: '#d3e6dc', color: '#14213d', borderRadius: 22 }}>
-        <h2 style={{ margin: 0, fontSize: 'clamp(26px,3.2vw,40px)', fontWeight: 600, letterSpacing: '-.035em', lineHeight: 1.1 }}>Verificación</h2>
+        <h2 style={{ margin: 0, fontSize: 'clamp(22px,2.4vw,30px)', fontWeight: 600, letterSpacing: '-.035em', lineHeight: 1.1 }}>Verificación</h2>
       </header>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,340px),1fr))', gap: 14 }}>
         <div style={{ background: 'var(--card)', borderRadius: 22, padding: 24 }}>
@@ -164,7 +163,7 @@ function Verificacion({ e }: { e: EntradaReporte }) {
           </p>
           {v.paginas.map((p) => (
             <p key={p.n} style={{ margin: '0 0 4px', fontSize: 13.5, display: 'flex', justifyContent: 'space-between' }}>
-              <span>{String(p.n).padStart(2, '0')} · {p.titulo}</span><span className="mono" style={{ color: 'var(--muted)' }}>{p.ok + p.na}/{p.total}</span>
+              <span>{p.titulo}</span><span className="mono" style={{ color: 'var(--muted)' }}>{p.ok + p.na}/{p.total}</span>
             </p>
           ))}
           {v.avisos.map((a) => <p key={a} style={{ fontSize: 12.5, color: 'var(--muted)' }}>! {a}</p>)}
@@ -233,13 +232,13 @@ export function Reporte({ entrada: e, tema, alternarTema }: { entrada: EntradaRe
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: '16px 40px', padding: '14px 0 22px' }}>
             <div style={{ flex: '1 1 420px', minWidth: 0 }}>
               <p style={{ display: 'flex', flexWrap: 'wrap', gap: 8, margin: '0 0 14px' }}>
-                <span style={{ fontSize: 12.5, fontWeight: 600, color: '#fff', background: 'var(--ink)', borderRadius: 6, padding: '4px 10px' }}>{m.ticker}</span>
+                <span style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--ground)', background: 'var(--ink)', borderRadius: 6, padding: '4px 10px' }}>{m.ticker}</span>
                 <span style={{ fontSize: 12.5, fontWeight: 500, color: 'var(--muted)', background: 'var(--card)', borderRadius: 6, padding: '4px 10px' }}>{fecha(m.fecha_corte)}</span>
-                <span style={{ fontSize: 12.5, fontWeight: 500, color: '#1d7a4f', background: 'rgba(47,125,99,.14)', borderRadius: 6, padding: '4px 10px' }}>{(MODOS as any)[m.modo] ?? m.modo}</span>
+                <span style={{ fontSize: 12.5, fontWeight: 500, color: 'var(--pos)', background: 'rgba(47,125,99,.18)', borderRadius: 6, padding: '4px 10px' }}>{(MODOS as any)[m.modo] ?? m.modo}</span>
                 <span style={{ fontSize: 12.5, fontWeight: 500, color: 'var(--muted)', background: 'var(--card)', borderRadius: 6, padding: '4px 10px' }}>Versión {m.version}</span>
                 <span style={{ fontSize: 12.5, fontWeight: 600, color: 'var(--ink)', background: 'var(--card)', borderRadius: 6, padding: '4px 10px' }}>{m.veredicto}</span>
               </p>
-              <h1 style={{ margin: 0, fontSize: 'clamp(32px,4vw,48px)', fontWeight: 600, lineHeight: 1.1, letterSpacing: '-.035em' }}>{m.empresa}</h1>
+              <h1 style={{ margin: 0, fontSize: 'clamp(28px,3.2vw,40px)', fontWeight: 600, lineHeight: 1.1, letterSpacing: '-.035em' }}>{m.empresa}</h1>
               <p style={{ margin: '12px 0 0', maxWidth: '42em', fontSize: 16, lineHeight: 1.5, color: 'var(--muted)' }}>{m.perspectiva}</p>
               {m.cambio && <p style={{ margin: '10px 0 0', maxWidth: '42em', fontSize: 14, color: 'var(--muted)' }}><strong style={{ fontWeight: 600 }}>Cambio frente a la versión anterior:</strong> {m.cambio}</p>}
             </div>
@@ -251,10 +250,10 @@ export function Reporte({ entrada: e, tema, alternarTema }: { entrada: EntradaRe
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, alignItems: 'stretch' }}>
             <div style={{ flex: '1 1 420px', minWidth: 0, display: 'grid', gridTemplateColumns: 'repeat(2,minmax(0,1fr))', gap: 14 }}>
               {kpis.map((k, i) => (
-                <div key={k.et} style={{ minWidth: 0, borderRadius: 22, padding: '20px 22px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 24, minHeight: 176, background: k.fondo, color: k.tinta, outline: k.disc ? '2px solid var(--neg)' : 'none', animation: `vb-up .6s ${EASE} ${i * 0.07}s both` }}>
-                  <span style={{ fontSize: 'clamp(24px,2.4vw,32px)', fontWeight: 400, letterSpacing: '-.03em', lineHeight: 1.05 }}>{k.et}</span>
+                <div key={k.et} style={{ minWidth: 0, borderRadius: 22, padding: '20px 22px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 20, minHeight: 150, background: k.fondo, color: k.tinta, outline: k.disc ? '2px solid var(--neg)' : 'none', animation: `vb-up .6s ${EASE} ${i * 0.07}s both` }}>
+                  <span style={{ fontSize: 'clamp(16px,1.5vw,19px)', fontWeight: 500, letterSpacing: '-.03em', lineHeight: 1.05 }}>{k.et}</span>
                   <span style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-                    <span style={{ fontSize: 'clamp(28px,2.8vw,38px)', fontWeight: 500, letterSpacing: '-.035em', lineHeight: 1 }}>{k.val}{k.disc ? ' ≠' : ''}</span>
+                    <span style={{ fontSize: 'clamp(20px,1.9vw,26px)', fontWeight: 600, letterSpacing: '-.03em', lineHeight: 1.05, whiteSpace: 'nowrap' }}>{k.val}{k.disc ? ' ≠' : ''}</span>
                     <span style={{ fontSize: 12.5, opacity: 0.85 }}><Og o={k.o} />{k.nota}</span>
                   </span>
                 </div>
@@ -265,7 +264,7 @@ export function Reporte({ entrada: e, tema, alternarTema }: { entrada: EntradaRe
                 <span style={{ fontSize: 18, fontWeight: 600, letterSpacing: '-.01em' }}>Precio · 12 meses</span>
                 <span style={{ fontSize: 12.5, color: 'var(--muted)', background: 'var(--soft)', borderRadius: 999, padding: '6px 12px' }}>US$ por acción</span>
               </figcaption>
-              <div style={{ flex: 1, display: 'flex', alignItems: 'center', overflowX: 'auto' }}><div style={{ width: '100%' }}><Svg escena={hero as any} minW="420px" /></div></div>
+              <div style={{ flex: 1, display: 'flex', alignItems: 'center', overflowX: 'auto' }}><div style={{ width: '100%', paddingRight: 70 }}><Svg escena={hero as any} minW="400px" /></div></div>
             </figure>
           </div>
         </div>
@@ -281,8 +280,7 @@ export function Reporte({ entrada: e, tema, alternarTema }: { entrada: EntradaRe
           {paginas.map((pg: any) => (
             <section key={pg.n} id={`p-${pg.n}`} data-pagina={pg.n} aria-labelledby={`h-${pg.n}`} style={{ paddingTop: 72, scrollMarginTop: 84 }}>
               <header style={{ margin: '0 0 18px', padding: '20px 28px', background: '#d3e6dc', color: '#14213d', borderRadius: 22, display: 'flex', alignItems: 'center', gap: 16 }}>
-                <span aria-hidden="true" style={{ flex: 'none', width: 44, height: 44, borderRadius: 12, background: TC[(pg.n - 1) % 6], color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 600, fontSize: 20 }}>{pg.n}</span>
-                <h2 id={`h-${pg.n}`} style={{ margin: 0, fontSize: 'clamp(26px,3.2vw,40px)', fontWeight: 600, letterSpacing: '-.035em', lineHeight: 1.1 }}>{pg.titulo}</h2>
+                <h2 id={`h-${pg.n}`} style={{ margin: 0, fontSize: 'clamp(22px,2.4vw,30px)', fontWeight: 600, letterSpacing: '-.035em', lineHeight: 1.1 }}>{pg.titulo}</h2>
               </header>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(12,minmax(0,1fr))', gap: 14, alignItems: 'stretch' }}>
                 {pg.crudos.map((b: any, i: number) => <Bloque key={b.clave} b={b} span={pg.span[i]} i={i} />)}

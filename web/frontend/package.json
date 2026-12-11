@@ -13,8 +13,7 @@
     "verify:reports": "node scripts/verificar.mjs ../reports"
   },
   "dependencies": {
-    "@fontsource/geist": "^5.1.0",
-    "@fontsource/geist-mono": "^5.1.0",
+    "@fontsource/inter": "^5.3.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },

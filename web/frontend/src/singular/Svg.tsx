@@ -1,16 +1,29 @@
-import { useId } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import type { Escena } from '../types';
 
 const EASE = 'cubic-bezier(.2,.7,.2,1)';
+/** Tamaño mínimo legible (px en pantalla) del texto de una gráfica. */
+const MIN_PX = 12;
 const col = (n: unknown) => (n ? `var(--c-${n})` : 'none');
 
 /** Dibuja una escena SVG calculada por core/charts.js (mismas reglas de animación que el prototipo). */
 export function Svg({ escena, minW = '0' }: { escena: Escena; minW?: string }) {
   const id = 'g' + useId().replace(/[^a-zA-Z0-9]/g, '');
+  const ref = useRef<SVGSVGElement>(null);
+  const [ancho, setAncho] = useState(0);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() => setAncho(el.getBoundingClientRect().width));
+    ro.observe(el); setAncho(el.getBoundingClientRect().width);
+    return () => ro.disconnect();
+  }, []);
+  // unidades del viewBox por px de pantalla: si el texto saldría menor que MIN_PX, se agranda
+  const piso = ancho > 0 ? (MIN_PX * escena.w) / ancho : 0;
   const els = escena.els as any[];
   const colores = [...new Set(els.filter((e) => e.fade).map((e) => e.s as string))];
   return (
-    <svg viewBox={`0 0 ${escena.w} ${escena.h}`} role="img" aria-label={escena.alt} style={{ display: 'block', width: '100%', height: 'auto', minWidth: minW, fontFamily: 'inherit', overflow: 'visible' }}>
+    <svg ref={ref} viewBox={`0 0 ${escena.w} ${escena.h}`} role="img" aria-label={escena.alt} style={{ display: 'block', width: '100%', height: 'auto', minWidth: minW, fontFamily: 'inherit', overflow: 'visible' }}>
       <defs>
         <pattern id={id + 'p'} width={5} height={5} patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width={2} height={5} fill="var(--c-bg)" opacity={0.75} /></pattern>
         <filter id={id + 'b'} x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation={3} /></filter>
@@ -42,7 +55,7 @@ export function Svg({ escena, minW = '0' }: { escena: Escena; minW?: string }) {
               style={e.draw ? { animation: 'vb-draw 1.6s cubic-bezier(.3,.6,.2,1) .15s both' } : e.glow ? { animation: 'vb-fade 1s .9s both' } : undefined} />
           );
           case 'circle': return <circle key={k} cx={e.cx} cy={e.cy} r={e.r} fill={col(e.f)} stroke={col(e.s)} strokeWidth={e.sw} style={{ animation: 'vb-fade .5s 1.2s both' }} />;
-          case 'text': return <text key={k} x={e.x} y={e.y} fontSize={e.sz} fontWeight={e.w} fill={col(e.f)} opacity={e.o} textAnchor={e.a}>{e.txt}</text>;
+          case 'text': return <text key={k} x={e.x} y={e.y} fontSize={Math.max(e.sz, piso)} fontWeight={e.w} fill={col(e.f)} opacity={e.o} textAnchor={e.a}>{e.txt}</text>;
           default: return null;
         }
       })}

@@ -14,6 +14,12 @@
         "value": "geist mono",
         "createdAt": "2026-12-11T07:07:06.578Z",
         "reason": "Singular.dc.html, the design the user supplied for this repo, specifies Geist Mono; not user-confirmed as a font choice"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-11T07:19:22.206Z",
+        "reason": "Inter is the font in the design system folder the user supplied (_ds/nocturne styles.css and readme); user asked to use the original font from that folder, not user-confirmed as a design choice"
       }
     ]
   }
