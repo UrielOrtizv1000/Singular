@@ -15,3 +15,4 @@ Thumbs.db
 
 # prompts locales (no se versionan)
 SINGULAR/docs/PROMPT_CLAUDE_DESIGN.md
+public/reports.json
