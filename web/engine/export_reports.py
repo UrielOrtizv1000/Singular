@@ -24,9 +24,17 @@ REPORTES = [
     ('NFLX', 'nflx_2026-12-10', 'nflx', '2026-12-10', 'mantener', '1', None),
     ('MELI', 'meli_2026-12-09', 'meli', '2026-12-09', 'mantener', '1', None),
     ('AAPL', 'aapl_2026-12-09', 'aapl', '2026-12-09', 'comprar', '1', None),
+    ('NVDA', 'nvda_2026-12-11', 'nvda', '2026-12-11', 'actualizar', '4',
+     'NVDA ya está en cartera (tramos A y B cubiertos); MANTENER, sin agregar hasta el informe del comité.'),
+    ('GOOG', 'goog_2026-12-11', 'goog', '2026-12-11', 'mantener', '2', 'Cierre del 12-11; zonas de compra A–D definidas con condiciones de flujo libre.'),
+    ('UBER', 'uber_2026-12-11', 'uber', '2026-12-11', 'mantener', '2', 'El precio cruzó la zona A y aún no llega a la B: sin compra.'),
+    ('NFLX', 'nflx_2026-12-11', 'nflx', '2026-12-11', 'mantener', '2', 'Cierre del 12-11; el peso rebasa el máximo por posición.'),
+    ('MELI', 'meli_2026-12-11', 'meli', '2026-12-11', 'mantener', '2', 'Escalera de recorte propuesta; bloques de datos calculados.'),
+    ('AAPL', 'aapl_2026-12-11', 'aapl', '2026-12-11', 'comprar', '2', 'ESPERAR; sección de AAPL como 8.ª posición y rotaciones.'),
+    ('ADBE', 'adbe_2026-12-11', 'adbe', '2026-12-11', 'comprar', '1', None),
 ]
 SECTOR = {'NVDA': 'Semiconductores', 'GOOG': 'Internet y nube', 'UBER': 'Movilidad y entrega', 'NFLX': 'Entretenimiento',
-          'MELI': 'Comercio electrónico y fintech', 'AAPL': 'Hardware de consumo y servicios'}
+          'MELI': 'Comercio electrónico y fintech', 'AAPL': 'Hardware de consumo y servicios', 'ADBE': 'Software'}
 
 # Catálogo de bloques: página -> [(clave, visual)] (espejo de frontend/src/core/blocks.js, solo lo que necesita el exportador)
 LEGACY = [False]
@@ -493,6 +501,35 @@ def construir_bloques(bl_pag, data):
     return blocks, tablas
 
 
+import re
+_ANON = [
+    (r" ?\(13% (?:anual )?declarad[oa](?:, no verificad[oa])?\)", ""),
+    (r" al 13% anual declarado", ""),
+    (r"; tasa de 13% declarada, no verificada", ""),
+    (r"con el 13% declarado de la renta fija de Nu", "con el rendimiento de una renta fija"),
+    (r"renta fija de Nu", "ahorro en renta fija"),
+    (r"ahorro en Nu", "ahorro"),
+    (r"(?<=mantener los US\$504 )en Nu", "en ahorro"),
+    (r"hoy está en Nu", "hoy está en ahorro"),
+    (r"13% anual(?: declarado)?", "tasa declarada"),
+    (r"13% declarado", "tasa declarada"),
+    (r"US\$504\.32 en Nu", "US$504.32 en ahorro"),
+    (r"US\$504\.32 de Nu", "US$504.32"),
+    (r"tus ahorros de Nu", "tus ahorros"),
+    (r"ahorros de Nu", "ahorros"),
+    (r"(US\$[\d.,]+) de Nu\b", r"\1"),
+    (r"\b(en|de|a|desde|con) Nu\b(?! Holdings)", r"\1 ahorro"),
+    (r"\bNu\b(?! Holdings)", "ahorro"),
+]
+
+def anonimizar(texto):
+    """Capa de publicación: quita el nombre de la institución y la tasa del ahorro personal (el repositorio es público)."""
+    for a, b in _ANON:
+        texto = re.sub(a, b, texto)
+    resto = re.findall(r".{30}\bNu\b(?! Holdings).{30}|.{30}13% anual.{30}", texto)
+    assert not resto, resto[:3]
+    return texto
+
 def exportar(tk, carpeta, pref, fecha, modo, version, cambio):
     base = ROOT / carpeta
     d = json.loads((base / 'data' / f'{pref}_input.json').read_text(encoding='utf-8'))
@@ -521,7 +558,7 @@ def exportar(tk, carpeta, pref, fecha, modo, version, cambio):
                     'veredicto': veredicto, 'perspectiva': perspectiva, 'sector': SECTOR.get(tk, '')}, 'data': data, 'blocks': blocks}
     if cambio: rep['meta']['cambio'] = cambio
     dest = OUT / f'{tk}_{fecha}'; dest.mkdir(parents=True, exist_ok=True)
-    (dest / 'report.json').write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding='utf-8')
+    (dest / 'report.json').write_text(anonimizar(json.dumps(rep, ensure_ascii=False, indent=1)), encoding='utf-8')
     return tk, fecha, len(blocks), len(tablas), len(extra['riesgos']), len(extra['tramos'])
 
 
