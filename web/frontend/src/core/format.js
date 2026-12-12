@@ -77,4 +77,4 @@ export const ORIGENES = {
 /** @param {string|undefined} o */
 export const origen = (o) => ORIGENES[/** @type {keyof typeof ORIGENES} */ (o)] ?? { etiqueta: o ?? SIN_DATO, glifo: '·' };
 
-export const MODOS = { comprar: 'Comprar', mantener: 'Mantener', actualizar: 'Actualizar' };
+export const MODOS = { comprar: 'Comprar', esperar: 'Esperar', mantener: 'Mantener', actualizar: 'Actualizar' };

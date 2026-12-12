@@ -3,7 +3,7 @@
   "ticker": "AAPL",
   "empresa": "Apple Inc.",
   "fecha_corte": "2026-12-11",
-  "modo": "comprar",
+  "modo": "esperar",
   "version": "2",
   "veredicto": "Neutral",
   "perspectiva": "negocio excelente, precio exigente; ESPERAR entrada por debajo de US$285",
@@ -13,7 +13,7 @@
  "data": {
   "meta": {
    "motor": "vboveda-gbm v2.3 (plantilla)",
-   "generado": "2026-12-11T22:57:21Z",
+   "generado": "2026-12-12T01:29:32Z",
    "moneda": "USD"
   },
   "market": {

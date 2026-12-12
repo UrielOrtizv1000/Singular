@@ -5,7 +5,7 @@ export type Num = number | null;
 export type Formato = 'texto' | 'usd' | 'usd0' | 'usd_m' | 'usd_mm' | 'pct' | 'pct_signo' | 'x' | 'num' | 'num1' | 'num2' | 'fecha';
 /** declarado (filing) · guia (de la empresa) · consenso · estimacion (propia) · calculo · mercado (precio, volumen) */
 export type Origen = 'declarado' | 'guia' | 'consenso' | 'estimacion' | 'calculo' | 'mercado';
-export type Modo = 'comprar' | 'mantener' | 'actualizar';
+export type Modo = 'comprar' | 'esperar' | 'mantener' | 'actualizar';
 
 export interface Procedencia { fuente: string; fecha: string; origen?: Origen }
 

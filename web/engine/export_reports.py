@@ -23,15 +23,15 @@ REPORTES = [
     ('UBER', 'uber_2026-12-10', 'uber', '2026-12-10', 'mantener', '1', None),
     ('NFLX', 'nflx_2026-12-10', 'nflx', '2026-12-10', 'mantener', '1', None),
     ('MELI', 'meli_2026-12-09', 'meli', '2026-12-09', 'mantener', '1', None),
-    ('AAPL', 'aapl_2026-12-09', 'aapl', '2026-12-09', 'comprar', '1', None),
+    ('AAPL', 'aapl_2026-12-09', 'aapl', '2026-12-09', 'esperar', '1', None),
     ('NVDA', 'nvda_2026-12-11', 'nvda', '2026-12-11', 'actualizar', '4',
      'NVDA ya está en cartera (tramos A y B cubiertos); MANTENER, sin agregar hasta el informe del comité.'),
     ('GOOG', 'goog_2026-12-11', 'goog', '2026-12-11', 'mantener', '2', 'Cierre del 12-11; zonas de compra A–D definidas con condiciones de flujo libre.'),
     ('UBER', 'uber_2026-12-11', 'uber', '2026-12-11', 'mantener', '2', 'El precio cruzó la zona A y aún no llega a la B: sin compra.'),
     ('NFLX', 'nflx_2026-12-11', 'nflx', '2026-12-11', 'mantener', '2', 'Cierre del 12-11; el peso rebasa el máximo por posición.'),
     ('MELI', 'meli_2026-12-11', 'meli', '2026-12-11', 'mantener', '2', 'Escalera de recorte propuesta; bloques de datos calculados.'),
-    ('AAPL', 'aapl_2026-12-11', 'aapl', '2026-12-11', 'comprar', '2', 'ESPERAR; sección de AAPL como 8.ª posición y rotaciones.'),
-    ('ADBE', 'adbe_2026-12-11', 'adbe', '2026-12-11', 'comprar', '1', None),
+    ('AAPL', 'aapl_2026-12-11', 'aapl', '2026-12-11', 'esperar', '2', 'ESPERAR; sección de AAPL como 8.ª posición y rotaciones.'),
+    ('ADBE', 'adbe_2026-12-11', 'adbe', '2026-12-11', 'esperar', '1', None),
 ]
 SECTOR = {'NVDA': 'Semiconductores', 'GOOG': 'Internet y nube', 'UBER': 'Movilidad y entrega', 'NFLX': 'Entretenimiento',
           'MELI': 'Comercio electrónico y fintech', 'AAPL': 'Hardware de consumo y servicios', 'ADBE': 'Software'}
